@@ -13,13 +13,10 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.multiplayer.ClientSuggestionContext;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.permissions.Permissions;
 
 import java.net.URI;
 import java.util.Objects;
@@ -40,11 +37,6 @@ public class ClientCommandHelper {
         // different mod rather than forking my mod, that way I still get Modrinth revenue from downloads.
 
         if (ClientPlayNetworking.canSend(ClientCommandsServer.OptInPayload.TYPE)) {
-            return;
-        }
-
-        LocalPlayer player = Minecraft.getInstance().player;
-        if (player != null && player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)) {
             return;
         }
 
